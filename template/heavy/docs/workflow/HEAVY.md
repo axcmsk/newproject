@@ -127,6 +127,23 @@ on a limit, unknown required allowance, repeated blocker or unresolved authority
 Preserve a safe continuation; do not run extra checks merely to finish. A successful
 gate needs no repeated HUMAN consent within an already authorized scope.
 
+## Verification deviations
+
+The implementer supplies the facts required by PROCESS's
+[verification deviations](PROCESS.md#verification-deviations); the journal owner
+records them under the existing writer and review-freeze rules. If the journal is
+frozen, preserve facts outside the repository immediately and append them after
+release. Report deviations and their disposition to HUMAN even if a substitute
+passes.
+
+The base agreement rule applies by default. Only when HUMAN explicitly enables
+[non-stop mode](LIMITS.md#non-stop-mode) for the current chat, log the deviation and
+continue independent authorized work without waiting for HUMAN. Use an alternative
+only within existing scope and review requirements; material requirements changes
+still need HUMAN. Disclose a refusal or limitation immediately. This exception
+does not waive checks, authorize a substitute by itself or close the affected
+acceptance gate; PROCESS's evidence and independent-review requirements still apply.
+
 ## Verification evidence and resources
 
 In addition to normal evidence, retain exact source and command/arguments,
@@ -146,6 +163,20 @@ The base check-before-commit
 rule remains applicable; additional execution gates must be explicit in the
 reviewed task contract and cannot waive configured precommit checks.
 
+Before an expensive run, the implementer checks changed paths, permissions,
+arguments, mounts and expanded evidence names against the actual runner. Trace
+transitive imports of mounted tests to their mounted destinations and verify
+output-directory ownership and modes. Where the contract permits, finish
+preparation and environment checks before creating expiring application sessions;
+create sessions just before requests. Setup and service diagnosis must not depend
+on a fresh session. Do not refresh or replay an uncertain operation or relax a
+product deadline to accommodate the run.
+
+Capture actual runtime versions and guarded target identity while the fixture is
+running, before shutdown. Record terminal status, necessary startup-failure logs
+and final resource state; do not restart a fixture merely to collect report
+versions. Preserve identities and diagnostics without storing secrets.
+
 For containers, databases or retained fixtures, the task must identify authorized
 resources, one runtime owner, setup and cleanup boundaries, required identity and
 final-state observations, and storage footprint plus headroom. Check free space
@@ -160,3 +191,13 @@ and preserve required evidence. Never use global prune, name-prefix-only selecti
 or force deletion. Retained resources need a reason, owner and release condition;
 logs alone do not justify indefinite fixture retention. Preserve active or
 uncertain resources until resolved, and report skipped cleanup explicitly.
+
+## Mechanical transformations
+
+For a mechanical transformation, the reviewed brief or specification names the
+transformation, preserved properties, equivalence method and required checks.
+Retain the old-to-new mapping and full-content comparison; account for file modes,
+callers, invocation order, arguments and resets. Normalize only incidental
+differences, never behavior. Use proportionate comparisons rather than building a
+framework to prove a rename. If equivalence fails, return the affected requirements
+or scope to LEAD before dependent execution; ordinary review remains required.

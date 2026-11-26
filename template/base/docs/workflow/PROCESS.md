@@ -68,6 +68,52 @@ when the contract requires it or a concrete unresolved integration risk warrants
 it. Do not weaken mandatory checks, and do not treat a new commit hash alone as
 a reason to rerun unchanged checks.
 
+Before every retry, identify a concrete correction or a new testable hypothesis.
+An unchanged retry requires evidence of a transient failure. This does not permit
+replaying an operation whose outcome is uncertain.
+
+### Verification deviations
+
+Before omitting, reducing, replacing or weakening a requested or required check,
+the implementer records the requested check, proposed deviation, actual execution
+status, reason, evidence, unverified properties and authorizing decision (or
+pending authorization). This includes reduced cases, assertions or concurrency,
+and replacing real integration with simulation. Record the decision before
+executing a substitute; use the existing task record, not a mandatory new document.
+
+Unless the accepted plan already authorizes that exact alternative, obtain HUMAN
+agreement before making the deviation or continuing dependent work. Independent
+authorized work may continue. Include deviations and their final disposition in
+the HUMAN-facing result, even if an alternative passes. An executor's limitation
+is not evidence that a check is unnecessary.
+
+Recording a deviation neither waives a check nor proves equivalence. Keep the
+affected acceptance gate open until the required evidence or an explicitly
+authorized, independently reviewed replacement is accepted. A waived or unperformed
+check is never a passed check; do not hide missing coverage behind overall success.
+
+### Verification design and harness recovery
+
+When prerequisites permit, prove the smallest real producer-to-consumer path early;
+component tests alone do not prove interoperability. Tie assertions to requirements
+and use realistic inputs. For a focused fix, cover the corrected case and affected
+normal path. A refusal test must reach the intended guard and prove its reason.
+Compare incidental representation semantically, while preserving exact bytes,
+status, order or concurrency evidence where the requirement depends on them.
+
+Distinguish product assertion failures, launch failures and evidence-capture
+failures. Before recovery, establish what actually ran; do not repeat successful
+provisioning by default. A capture fix does not authorize replay, concurrent
+evidence writes or relaxed assertions. A changed recovery plan requires review
+before execution; ordinary in-scope investigation and correction need no new
+permission.
+
+Fix recurring harness defects in the maintained shared tool and inspect affected
+callers. Keep resource boundaries, product assertions and failure handling explicit
+in the caller's contract. Capture failing-child terminal status independently;
+reuse of a helper alone is not proof of success. Do not turn a focused harness
+repair into an unrelated product verification campaign.
+
 ## Choosing the route
 
 LEAD chooses by the work involved, not by file type:

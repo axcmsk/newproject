@@ -20,7 +20,8 @@ project's factual, format and Git rules.
 If [COMMON.md](../agent-personal/COMMON.md) exists beside the project in
 `../agent-personal/`, read it before the first user-facing response and follow
 its reading and communication rules. Silently skip a missing file.
-For generated projects, resolve this path from the generated project root.
+Resolve this path from the primary project root, including when working in a
+linked worktree; do not resolve it relative to the linked worktree's location.
 
 ## Scope
 
@@ -31,6 +32,10 @@ Every change requires applicable checks and independent review, including
 content, documentation and typo corrections. Use PROCESS’s
 [route selection](docs/workflow/PROCESS.md#choosing-the-route) for direct
 implementation by LEAD or delegation with a full specification.
+
+Review reports and operational records follow their established ownership and
+closeout procedures, without recursive independent review. They grant no new
+authority; changes to requirements or policy still need applicable review.
 
 These scope rules take precedence over role and check ownership rules in the
 role guides and PROCESS.

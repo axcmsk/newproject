@@ -3,7 +3,9 @@
 All roles read this policy before substantive work, on resumption and after a
 policy change. Only HUMAN changes standing limits; LEAD records the decision and
 DISPATCHER notifies active roles. Numeric defaults are policy, not usage samples.
-No exception from another project is inherited.
+No exception from another project is inherited. The default workflow applies
+unless HUMAN explicitly enables [non-stop mode](#non-stop-mode) for the current
+chat. Reserve and measurement rules apply in both modes.
 
 ## Weekly allowance
 
@@ -53,12 +55,13 @@ then proposes continuing, narrowing or stopping. Resume only with HUMAN agreemen
 or within an already explicit scoped extension grant. Record scope, reason and
 additional allowance before using such a grant. DISPATCHER records and enforces
 extensions but cannot grant them; weekly reserves remain binding unless explicitly
-overridden. No extensions are granted by this template.
+overridden. The default workflow grants no extensions. Explicitly enabling
+non-stop mode grants only the bounded continuation authority below.
 
 ## Stops and repeated blockers
 
-After **three unsuccessful rounds on the same blocker**, stop affected work and
-escalate through LEAD to HUMAN. Agent changes, corrections and renamed findings
+In the default mode, after **three unsuccessful rounds on the same blocker**,
+stop affected work and escalate through LEAD to HUMAN. Agent changes, corrections and renamed findings
 do not reset the count. Preserve closed findings unless contrary evidence appears.
 
 On any stop, notify active roles; start no further substantive work, delegation
@@ -67,3 +70,57 @@ retain handles and evidence, never abandon/duplicate them or replay an uncertain
 operation. DISPATCHER records the stop, sample references, retained resources and
 next action in STATE and the journal. Safety preservation is not permission for
 new product work or destructive cleanup.
+
+## Non-stop mode
+
+Only HUMAN may explicitly enable non-stop mode for the current chat. Do not infer
+it from urgency, a request to finish autonomously, file presence or another chat's
+setting. Do not persist the
+mode as a project default or put it in STATE by default. When delegating work,
+LEAD passes the explicit grant and its scope to workers for that assignment only;
+other chats do not inherit it automatically. If HUMAN disables the mode, return
+to the default rules without resetting consumption or attempt counts, and apply
+any stop already reached under those rules.
+
+This mode replaces only default stage-budget continuation, failed-attempt
+escalation and the agreement procedure for verification deviations described in
+[HEAVY](HEAVY.md#verification-deviations). Scope, phase releases, independent review,
+approval controls, weekly reserves and the unknown-allowance pause remain binding.
+Enabling the mode is not permission to resume an existing reserve stop.
+
+### Budget continuation
+
+At the initial 15-percentage-point stage threshold and each extension's exhaustion,
+LEAD pauses substantive work for an in-depth assessment of progress, obstacles,
+repeated work and next steps. Explain the needed method change or why the current
+approach remains justified.
+
+LEAD may then grant up to 15 additional percentage points without consulting
+HUMAN. Before resuming, record the rationale, bounded next steps, current allowance
+and next stopping threshold. Preserve the original baseline and cumulative
+consumption. DISPATCHER records and enforces the extension. There is no fixed
+extension count while continuation remains justified and reserves permit it;
+an extension overrides no other stop, including attempt limits.
+
+### Failed attempts
+
+1. After three unsuccessful attempts at a bounded step, pause affected work for
+   in-depth analysis and independent review of the full remaining path:
+   prerequisites, dependencies, environment, success criteria and cleanup.
+   Only after this review resolves blockers may up to three further attempts
+   proceed without HUMAN escalation, subject to the conditions below.
+2. Before each later attempt, record new evidence, lessons, what changed and why
+   a different outcome is expected. Update the analysis, reusing valid conclusions.
+   Apply PROCESS's retry and uncertain-operation rules throughout.
+3. After six unsuccessful attempts, stop the step and report causes, results,
+   options and a recommendation to HUMAN. Further attempts require explicit HUMAN
+   authorization with a new finite limit. The same analysis rules apply; reaching
+   that limit requires another HUMAN decision.
+4. Preserve the count until the step succeeds. Changes in error, agent, approach,
+   name or subdivision do not reset it.
+
+Stop and escalate earlier if no justified next action remains or continuation
+requires a material decision on approach, authority, scope or cost beyond this
+grant. At every pause or stop, preserve work, evidence, safe boundaries and recovery
+handles under the stop procedure above. Continue independent authorized work only
+when no budget, reserve or other applicable stop covers it.
