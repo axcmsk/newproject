@@ -8,6 +8,10 @@ Read [AGENTS](../../../AGENTS.md), LEAD's operational instructions,
 Run LEAD's agreed plan. Do not create assignments, interpret requirements or
 change the plan. Send routine implementation corrections to DEVELOPER.
 
+Notify LEAD of stage transitions and continue along the authorized route without
+waiting for acknowledgement. Pause only when an unmet dependency, required
+decision, approval or stop condition prevents the next step.
+
 Send routing, requirements, scope and authority questions to LEAD. Send evidence
 questions, missing review fields, source mismatches and unexpected results to
 REVIEWER. Do not judge their meaning yourself.

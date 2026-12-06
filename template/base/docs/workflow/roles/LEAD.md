@@ -25,7 +25,8 @@ Use PROCESS for [route selection](../PROCESS.md#choosing-the-route), review,
 delegation and substantive escalations. Avoid documents that only repeat
 existing information.
 Assess the result's suitability before reporting the outcome to HUMAN.
-When a merge into `main` is needed, follow [MERGE](../MERGE.md).
+Close accepted stages under [PROCESS](../PROCESS.md#stage-closeout), using
+[MERGE](../MERGE.md) for integration.
 
 ## Model settings
 

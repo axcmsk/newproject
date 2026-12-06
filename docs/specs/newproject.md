@@ -121,7 +121,8 @@ target mutation. Use exclusive file creation as for template payloads; report pa
 Both variants receive the common MERGE, MAIN-MESSAGE and BRANCH-MESSAGE guides
 from base, with links from PROJECT-RULES, PROCESS and LEAD. Normal keeps optional
 task branches; heavy requires them and delegates merging to the common procedure.
-The helper may squash into main while preserving the source branch and reviewed
+The helper defaults to main and accepts an explicit local target with --target;
+it may squash into that target while preserving the source branch and reviewed
 commits. No new HUMAN merge-approval gate or duplicated mode-selection rules.
 Both variants also receive REVIEW-COMMIT and its links from REVIEWER and PROCESS.
 REVIEWER may run the report helper only to save its assigned reports; review

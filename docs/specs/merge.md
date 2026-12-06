@@ -5,11 +5,13 @@ The helper lives in `tools/agents/merge.py` and is used by this repository's
 
 ## Interface and scope
 
-`python3 tools/agents/merge.py SOURCE -m MESSAGE`, run inside the repository to merge.
+`python3 tools/agents/merge.py SOURCE [--target TARGET] -m MESSAGE`, run inside the repository to merge.
 Use standard-library Python 3.9+ and argparse, with standard help. SOURCE is an
-exact local branch name, not an arbitrary revision expression. TARGET is fixed
-to main in one top-level constant, editable locally for repositories using master.
-There is no target argument, option, configuration lookup or branch-name fallback.
+exact local branch name, not an arbitrary revision expression. TARGET is also an
+exact existing local branch name; `--target` defaults to `main`. There is no
+configuration lookup or branch-name fallback. Existing invocations keep their
+default target. Accept the option before or after SOURCE using normal argparse
+behavior; a missing option value is a syntax error before any Git operation.
 TARGET must already be checked out; do not switch branches. Require committed tips,
 distinct branches, and a nonempty, non-whitespace message. Pass the supplied text
 to Git without adding titles, trailers, hashes or inferring a Conventional Commit
@@ -88,6 +90,9 @@ never merge development branches in this repository as a test. Cover:
   ignored noncolliding files preserved and ignored colliding files not overwritten;
 - missing/same branches, empty range, wrong/detached HEAD, empty messages,
   unfinished-operation markers including linked-worktree state resolution;
+- explicit non-main target in both merge modes, preserved source and unrelated
+  main, correct target parents/content; missing, same, invalid and unchecked-out
+  explicit targets refuse without effects; absent --target retains main;
 - actual conflicts remain unresolved with no commit/target advance and useful
   diagnostic; commit-hook failure preserves state; no-net-change squash is explicit;
 - inherited Git routing overrides cannot affect an outside repository/index;

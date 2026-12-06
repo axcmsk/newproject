@@ -44,7 +44,8 @@ requires LEAD assessment. Apply the stage stop and weekly reserves independently
 using the stricter boundary.
 
 A stage includes implementation, agents, reviews, corrections and recovery through
-acceptance. Retries, new contexts or renamed findings do not reset it. Preserve
+acceptance and integration into the designated target. Retries, new contexts or
+renamed findings do not reset it. Preserve
 baseline and cumulative samples. Across resets/discontinuities start a comparable
 segment, keep prior observations and disclose incomplete totals; do not erase a
 previously triggered stop or invent gap usage. Shared allowance decline is not
@@ -87,6 +88,13 @@ escalation and the agreement procedure for verification deviations described in
 [HEAVY](HEAVY.md#verification-deviations). Scope, phase releases, independent review,
 approval controls, weekly reserves and the unknown-allowance pause remain binding.
 Enabling the mode is not permission to resume an existing reserve stop.
+
+A pause for analysis or review stops the affected execution, not analysis or
+coordination. LEAD completes the assessment and required independent review, then
+resumes authorized work once the continuation conditions are met. A progress
+report does not require HUMAN acknowledgement. Wait for HUMAN only for a material
+decision or mandatory escalation; all other scope, approval and stop rules above
+remain binding.
 
 ### Budget continuation
 

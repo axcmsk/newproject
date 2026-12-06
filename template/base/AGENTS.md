@@ -23,6 +23,25 @@ its reading and communication rules. Silently skip a missing file.
 Resolve this path from the primary project root, including when working in a
 linked worktree; do not resolve it relative to the linked worktree's location.
 
+## Commit preparation
+
+Before the first commit, every writer reads the applicable
+[commit-message rules](docs/workflow/PROJECT-RULES.md#commit-messages-and-ownership).
+Before every commit, check the prepared message against those rules. Reuse an
+unchanged guide; read the applicable guide again when the destination or rules
+change.
+
+## Agent communication
+
+In agent-to-agent messages:
+
+- Do not send routine acknowledgements or unchanged status updates unless requested.
+- Report stage transitions, outcomes, ownership transfers, blockers, material changes
+  and required decisions.
+- Reference accessible instructions and evidence instead of repeating them. Include
+  enough context to act without reconstructing the conversation.
+- A notification alone does not require a reply.
+
 ## Scope
 
 Code and agent instructions are implementation. Assess changes by their effect

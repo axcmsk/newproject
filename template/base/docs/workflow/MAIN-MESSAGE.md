@@ -1,6 +1,8 @@
 # Main commit messages
 
-Use these rules for merge results and standalone commits made directly on `main`.
+Use these rules for integration commits and other commits made directly on the
+designated integration target, regardless of its name. Review report commits
+follow [REVIEW-COMMIT](REVIEW-COMMIT.md) instead.
 
 Use `type: description`, optionally `type(scope): description`. Choose the type
 by the primary result, not file extensions or the merge operation. Supporting

@@ -105,6 +105,65 @@ class MergeTests(unittest.TestCase):
                 self.assertEqual((self.repo / "file0").read_text(), messages[0])
                 self.assertEqual(self.git("status", "--porcelain").stdout, "")
 
+    def test_explicit_target_modes_preserve_main_and_source(self):
+        for mode, subject in (("squash", "step: one"), ("merge", "other")):
+            with self.subTest(mode=mode):
+                source_name, target_name = f"source-{mode}", f"release/{mode}"
+                self.git("checkout", "-b", source_name, "main")
+                self.write("source-content", mode)
+                source_tip = self.commit(subject)
+                self.git("checkout", "-b", target_name, "main")
+                self.write("target-content", "preserve")
+                target_tip = self.commit("target history")
+                result = self.helper(
+                    source_name, "--target", target_name, "-m", "feat: integrate"
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn(f"Created {mode} commit", result.stdout)
+                self.assertEqual(
+                    self.git("branch", "--show-current").stdout.strip(), target_name
+                )
+                self.assertEqual(
+                    self.git("rev-list", "--parents", "-n", "1", "HEAD").stdout.split()[
+                        1:
+                    ],
+                    [target_tip] if mode == "squash" else [target_tip, source_tip],
+                )
+                self.assertEqual(
+                    self.git("rev-parse", "main").stdout.strip(), self.base
+                )
+                self.assertEqual(
+                    self.git("rev-parse", source_name).stdout.strip(), source_tip
+                )
+                self.assertEqual((self.repo / "source-content").read_text(), mode)
+                self.assertEqual((self.repo / "target-content").read_text(), "preserve")
+                self.assertEqual(self.git("status", "--porcelain").stdout, "")
+
+    def test_explicit_target_refusals_preserve_repository(self):
+        self.prepare()
+        self.git("branch", "release")
+        for target, diagnostic in (
+            ("missing", "show-ref"),
+            ("main~1", "check-ref-format"),
+            ("feature", "must be distinct"),
+            ("release", "HEAD must be attached to target release"),
+        ):
+            with self.subTest(target=target):
+                refs = self.git("show-ref").stdout
+                status = self.git("status", "--porcelain").stdout
+                result = self.helper("--target", target, "feature", "-m", "x")
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(diagnostic, result.stderr)
+                self.assertEqual(self.git("show-ref").stdout, refs)
+                self.assertEqual(self.git("status", "--porcelain").stdout, status)
+                self.assertEqual(self.git("branch", "--show-current").stdout, "main\n")
+                self.assertFalse((self.repo / ".git/MERGE_HEAD").exists())
+                self.assertFalse((self.repo / "file0").exists())
+        result = self.helper("feature", "-m", "x", "--target")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("expected one argument", result.stderr)
+        self.assertEqual(self.git("show-ref").stdout, refs)
+
     def test_precondition_refusals(self):
         self.prepare()
         for dirty in ("untracked", "tracked", "staged"):

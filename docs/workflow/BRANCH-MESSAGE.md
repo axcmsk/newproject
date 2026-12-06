@@ -1,6 +1,11 @@
 # Branch commit messages
 
-Use `<type>: <short description>` for work and report commits in task branches:
+Use `<type>: <short description>` for task-branch work commits. Integration
+commits and other work committed directly on the designated integration target
+follow [MAIN-MESSAGE](MAIN-MESSAGE.md), even when that target is a task branch.
+Review reports use `review:` under [REVIEW-COMMIT](REVIEW-COMMIT.md) on any branch.
+
+The task-branch types are:
 
 | Type | Result |
 | --- | --- |

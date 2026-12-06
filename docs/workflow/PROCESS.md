@@ -50,6 +50,16 @@ push, deployment or broader effects.
 
 ## Execution results and recovery
 
+Use automated tests as the default verification method; keep maintained tests
+with the code in Git. A manually launched automated test is still an automated
+check. Use non-automated checks only when verification requires human judgment,
+a failure has not yet been reproduced, or automation is temporarily unavailable.
+Record the reason and result; give temporary exceptions a condition for replacement
+or closure. Automate repeatable objective checks when practical. Do not repeat an
+irreversible operation solely to verify it; verify its actual outcome using
+available evidence and safe checks. Replacing a required test follows
+[Verification deviations](#verification-deviations).
+
 For each required check, retain the source identity, command, outcome and relevant
 failure output, with evidence sufficient for its acceptance criteria. Capture
 runtime/tool versions, raw output and final resource state when they matter to
@@ -205,8 +215,22 @@ Use this standard route for delegated implementation.
 7. LEAD assesses suitability and reports the outcome to HUMAN. LEAD resolves
    substantive questions within HUMAN's instructions or asks HUMAN for a
    needed decision. Stay within the authorized scope; acceptance does not
-   authorize unrelated later stages or publication. When a merge into `main`
-   is needed, LEAD follows [MERGE](MERGE.md).
+   authorize unrelated later stages or publication. Follow
+   [Stage closeout](#stage-closeout) before reporting completion.
+
+### Stage closeout
+
+On both routes, after independent acceptance, LEAD integrates the result into
+the designated target branch under [MERGE](MERGE.md) before closing the stage
+or task. Integration is part of that stage and its budget, where one applies;
+complete it before starting the next independent stage. Internal checks, retries
+and handoffs are not separate integration boundaries. If the accepted result is
+already on the target branch, no merge is needed.
+
+If HUMAN requests that work remain in its branch, or a blocker or applicable
+stop prevents integration, record the reason and pending integration in the
+existing task record and report "accepted, not integrated". Do not report the
+stage as complete or silently carry integration into the next stage.
 
 ### Checks and verdicts
 

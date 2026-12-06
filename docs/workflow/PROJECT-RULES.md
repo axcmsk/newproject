@@ -74,22 +74,30 @@ repository workflow. Feature branches are optional but useful for multi-step
 work, unless project policy requires them. Pull requests are not required.
 
 Under the user's standing instruction, make local checkpoint commits before
-review and after corrections, then commit the review report at closeout. This
-authorizes neither pushing, publication nor deployment. A checkpoint is not
-acceptance.
+review and after corrections, then commit the review report at closeout.
+Local integration of accepted results is authorized within the assigned scope;
+follow [PROCESS stage closeout](PROCESS.md#stage-closeout). This authorizes no
+push, publication, deployment or branch deletion. A checkpoint is not acceptance.
+
+The integration target defaults to `main`; use a different local branch when
+HUMAN or the recorded project/task configuration designates it. Record the target
+in the task context before implementation. Resolve conflicting designations
+before dependent work.
+
 Preserve unrelated work and reviewed commits; do not amend, rebase or otherwise
-rewrite reviewed history. When a merge into `main` is needed, LEAD uses
+rewrite reviewed history. When integration requires a merge, LEAD uses
 `tools/agents/merge.py` following [MERGE](MERGE.md). The helper may squash the result
-on `main`; preserve the source branch and its reviewed commits.
+on the target branch; preserve the source branch and its reviewed commits.
 
 ### Commit messages and ownership
 
-Work and report commits in task branches follow [BRANCH-MESSAGE](BRANCH-MESSAGE.md).
-Merge results and standalone commits made directly on `main` follow
-[MAIN-MESSAGE](MAIN-MESSAGE.md).
+Review reports use `review:` under [REVIEW-COMMIT](REVIEW-COMMIT.md) on any branch.
+Integration commits and other commits made directly on the designated target
+follow [MAIN-MESSAGE](MAIN-MESSAGE.md), regardless of the target's name.
+All other task-branch work commits follow [BRANCH-MESSAGE](BRANCH-MESSAGE.md).
 
-Supporting files need no separate commit. Check the message before committing;
-a wrong existing prefix neither blocks review nor warrants rewriting history.
+Supporting files need no separate commit. A wrong existing prefix neither blocks
+review nor warrants rewriting history.
 
 The assigned writer may commit their own files. They may also commit the exact
 files released by other roles. They may not edit another role's files.

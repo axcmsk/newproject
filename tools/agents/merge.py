@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-TARGET = "main"
+DEFAULT_TARGET = "main"
 
 
 class MergeError(Exception):
@@ -142,10 +142,16 @@ def perform(source, target, message):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", metavar="SOURCE")
+    parser.add_argument(
+        "--target",
+        default=DEFAULT_TARGET,
+        metavar="TARGET",
+        help="local integration branch, already checked out (default: main)",
+    )
     parser.add_argument("-m", "--message", required=True, metavar="MESSAGE")
     args = parser.parse_args()
     try:
-        perform(args.source, TARGET, args.message)
+        perform(args.source, args.target, args.message)
     except MergeError as exc:
         print(f"Cannot merge: {exc}", file=sys.stderr)
         return 1

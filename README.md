@@ -40,7 +40,10 @@ manually, taking care to merge any existing configuration rather than overwrite 
   platform with POSIX file locking.
 
 Both variants include the [merge procedure](template/base/docs/workflow/MERGE.md)
-and commit-message guides. The generator copies `tools/agents/merge.py` and
+and commit-message guides. Accepted stages integrate into the designated local
+target before closeout; the target defaults to `main`. The merge helper accepts
+`SOURCE --target TARGET -m MESSAGE` from a clean worktree already on that target.
+The generator copies `tools/agents/merge.py` and
 `tools/agents/review_commit.py` into each project from their single sources in this
 repository. Both variants include the
 [report commit procedure](template/base/docs/workflow/REVIEW-COMMIT.md).

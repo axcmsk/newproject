@@ -42,7 +42,9 @@ repository has an unborn main: make one checked bootstrap commit before creating
 the first task branch. Bootstrap establishes the reviewed template and initial
 project facts; substantive changes to requirements or policy still need review.
 
-Keep main at accepted boundaries and follow [MERGE](MERGE.md) for integration.
+Keep the designated integration target at accepted boundaries and follow
+[PROCESS stage closeout](PROCESS.md#stage-closeout). Record pending integration
+and its reason in STATE when closeout is blocked.
 
 ## Live checkpoint and recovery
 
@@ -146,14 +148,15 @@ acceptance gate; PROCESS's evidence and independent-review requirements still ap
 
 ## Verification evidence and resources
 
-In addition to normal evidence, retain exact source and command/arguments,
-tool/runtime versions, available start/end/duration, stdout/stderr, individual
-exit/status metadata, meaningful assertions and skipped-check reasons. Preserve
-full execution-tool responses and session handles needed to establish terminality.
-Keep failure diagnostics and uncertainty. Sanitize secrets and private data;
+Apply PROCESS's evidence requirements. Until execution is terminal and its result
+is accepted, preserve full execution-tool responses, session handles and failure
+diagnostics needed to establish the outcome. Sanitize secrets and private data;
 record any resulting evidentiary limitation rather than retaining credentials.
-Commit evidence after the run at the relevant closeout boundary. Evidence and
-operational records may be grouped together; REVIEWER commits its report separately.
+Keep concise source-bound results and failures in Git, including the actual
+outcome of an irreversible operation. Commit evidence after the run at the
+relevant closeout boundary. Evidence and operational records may be grouped
+together; REVIEWER commits its report separately. After acceptance, use the
+storage rules below for temporary data.
 
 Before an expensive full sequence, review changed code and assertions using
 focused evidence. Run the mandatory cumulative sequence on ready, fixed source.
@@ -163,7 +166,22 @@ The base check-before-commit
 rule remains applicable; additional execution gates must be explicit in the
 reviewed task contract and cannot waive configured precommit checks.
 
-Before an expensive run, the implementer checks changed paths, permissions,
+### Launch readiness
+
+Before the first expensive or environment-changing run of a scenario, the
+implementer checks prerequisites for the full execution path, including failure
+handling and cleanup. After material environment or launch-method changes, check
+the full remaining path before the next run. If a run reveals a missing
+prerequisite, check the full remaining path before retrying.
+
+Check inputs, tools, directory permissions, available space, execution mode,
+observable outcomes and safe termination. Record the assessment in existing task
+documentation, or a brief execution note if none exists. Resolve known gaps
+before launch; identify uncertainties that require execution. Reuse valid evidence
+and use targeted checks where needed. No separate checklist or rehearsal is
+required. Routine lint or small test runs need no additional readiness check.
+
+As part of this assessment, check changed paths, permissions,
 arguments, mounts and expanded evidence names against the actual runner. Trace
 transitive imports of mounted tests to their mounted destinations and verify
 output-directory ownership and modes. Where the contract permits, finish
@@ -177,6 +195,8 @@ running, before shutdown. Record terminal status, necessary startup-failure logs
 and final resource state; do not restart a fixture merely to collect report
 versions. Preserve identities and diagnostics without storing secrets.
 
+### Resources and storage
+
 For containers, databases or retained fixtures, the task must identify authorized
 resources, one runtime owner, setup and cleanup boundaries, required identity and
 final-state observations, and storage footprint plus headroom. Check free space
@@ -185,12 +205,33 @@ runtime. This template grants no permission over production, historical or
 unrelated data, nor any blanket fixture-reset or deletion authority.
 
 At creation, record each disposable resource's exact identity, owner, purpose
-and cleanup scope. Review cleanup with setup/verification. Before authorized
-cleanup, recheck identity, terminality and consumers (including stopped ones),
-and preserve required evidence. Never use global prune, name-prefix-only selection
-or force deletion. Retained resources need a reason, owner and release condition;
-logs alone do not justify indefinite fixture retention. Preserve active or
-uncertain resources until resolved, and report skipped cleanup explicitly.
+and cleanup scope. Include routine cleanup in the reviewed setup/verification
+plan; execution within that authorized scope needs no fresh permission or review.
+For accumulated cleanup outside that scope, obtain review of an exact deletion
+manifest and finite procedure before execution, plus any missing authority.
+
+After acceptance, delete temporary test data, raw captures and redundant exports
+within the authorized cleanup scope. Do not duplicate results already preserved
+in Git. Record disposal without rewriting earlier outcomes.
+
+Retain raw data only for an unresolved investigation, an active operation or a
+specific continuing verification need. Name the minimum files, reason, owner and
+expiry or release condition. Historical references, hashes or uncertainty about
+an old outcome do not require perpetual storage once diagnostic evidence and
+terminality are sufficient. Preserve active or uncertain resources until resolved;
+never remove data or credentials still needed by an active fixture.
+
+Real-data backups follow their recovery requirements. Manage build dependencies
+and caches separately for reproducibility and current use.
+
+Immediately before deletion, recheck exact identity, terminality and consumers
+(including stopped ones), and preserve required evidence. Never use global prune,
+name-prefix-only selection or force deletion. An unused image is not automatically
+disposable. Retain and report changed or unverified resources. Record cleanup,
+skipped cleanup and the backing filesystem's free space before and after.
+For every retained disposable resource, record its exact identity, retention
+reason, owner and expiry or release condition in the existing task evidence or
+STATE.
 
 ## Mechanical transformations
 
